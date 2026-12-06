@@ -27,6 +27,12 @@ int main( void)
    printf( "single-union has storage: %d\n", mulle_set_get_size( dst) != 0);
    printf( "single-union member: %d\n", mulle_set_member( dst, "VfL"));
 
+   // union with NULL on the left side as well
+   mulle_set_union( dst, NULL, set1);
+   printf( "single-union-left-null count: %zu\n", mulle_set_get_count( dst));
+   printf( "single-union-left-null has storage: %d\n", mulle_set_get_size( dst) != 0);
+   printf( "single-union-left-null member: %d\n", mulle_set_member( dst, "VfL"));
+
    // union of two sets sharing one element -> one element
    mulle_set_set( set2, "VfL");
    mulle_set_union( dst, set1, set2);

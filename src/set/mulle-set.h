@@ -263,8 +263,8 @@ static inline void
                          struct mulle_set *b)
 {
    _mulle__set_intersect( &dst->base,
-                          &a->base,
-                          &b->base,
+                          a ? &a->base : NULL,
+                          b ? &b->base : NULL,
                           dst->callback,
                           dst->allocator);
 }
@@ -287,8 +287,8 @@ static inline void   _mulle_set_union( struct mulle_set *dst,
                                        struct mulle_set *b)
 {
    _mulle__set_union( &dst->base,
-                      &a->base,
-                      &b->base,
+                      a ? &a->base : NULL,
+                      b ? &b->base : NULL,
                       dst->callback,
                       dst->allocator);
 }

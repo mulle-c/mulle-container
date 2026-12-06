@@ -294,8 +294,8 @@ static inline void
                           struct mulle_allocator *allocator)
 {
    _mulle__pointerset_intersect_generic( &dst->base,
-                                         &a->base,
-                                         &b->base,
+                                         a ? &a->base : NULL,
+                                         b ? &b->base : NULL,
                                          callback,
                                          allocator);
 }
@@ -310,8 +310,8 @@ static inline void
                       struct mulle_allocator *allocator)
 {
    _mulle__pointerset_union_generic( &dst->base,
-                                     &a->base,
-                                     &b->base,
+                                     a ? &a->base : NULL,
+                                     b ? &b->base : NULL,
                                      callback,
                                      allocator);
 }

@@ -5,3 +5,7 @@ empty-left-intersect has storage: 0
 self-intersect count: 1
 self-intersect has storage: 1
 self-intersect member: 1
+null-intersect count: 0
+null-intersect has storage: 0
+null-left-intersect count: 0
+null-left-intersect has storage: 0

@@ -32,6 +32,15 @@ int main( void)
    printf( "self-intersect has storage: %d\n", mulle_set_get_size( dst) != 0);
    printf( "self-intersect member: %d\n", mulle_set_member( dst, "VfL"));
 
+   // intersection with a NULL operand is empty
+   mulle_set_intersect( dst, set1, NULL);
+   printf( "null-intersect count: %zu\n", mulle_set_get_count( dst));
+   printf( "null-intersect has storage: %d\n", mulle_set_get_size( dst) != 0);
+
+   mulle_set_intersect( dst, NULL, set1);
+   printf( "null-left-intersect count: %zu\n", mulle_set_get_count( dst));
+   printf( "null-left-intersect has storage: %d\n", mulle_set_get_size( dst) != 0);
+
    mulle_set_destroy( dst);
    mulle_set_destroy( set1);
    mulle_set_destroy( empty);
