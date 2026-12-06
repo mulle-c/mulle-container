@@ -1,0 +1,7 @@
+empty-intersect count: 0
+empty-intersect has storage: 0
+empty-left-intersect count: 0
+empty-left-intersect has storage: 0
+self-intersect count: 1
+self-intersect has storage: 1
+self-intersect member: 1

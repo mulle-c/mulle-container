@@ -1,0 +1,8 @@
+empty-union count: 0
+empty-union has storage: 0
+single-union count: 1
+single-union has storage: 1
+single-union member: 1
+shared-union count: 1
+disjoint-union count: 2
+disjoint-union has Bochum: 1

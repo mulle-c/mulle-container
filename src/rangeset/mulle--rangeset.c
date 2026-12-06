@@ -87,7 +87,7 @@ void   _mulle__rangeset_grow( struct mulle__rangeset *p,
 
    new_size = p->_size * 2;
    new_size = mulle_pow2round( new_size);
-   if( new_size == 0)
+   if( new_size < MULLE__RANGESET_MIN_SIZE)
       new_size = MULLE__RANGESET_MIN_SIZE;
 
    // need to outgrow static storage ?

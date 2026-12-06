@@ -652,11 +652,13 @@ void   _mulle__pointerset_intersect_generic( struct mulle__pointerset *dst,
    uintptr_t                                  memo;
 #endif
 
-   // Create temporary set, if any of a or b is NULL, we can skip this
-   // as the intersection is empty
-   if( a && b)
+   // Create temporary set, if any of a or b is NULL or empty, we can skip
+   // this as the intersection is empty
+   if( a && b && a->_count && b->_count)
    {
       tmp._size    = a->_size;
+      if( tmp._size < MULLE__POINTERSET_MIN_SIZE)
+         tmp._size = MULLE__POINTERSET_MIN_SIZE;
       tmp._storage = _mulle__pointerset_allocate_storage_generic( tmp._size,
                                                                   callback->notakey,
                                                                   allocator);
@@ -695,27 +697,28 @@ void   _mulle__pointerset_union_generic( struct mulle__pointerset *dst,
                                          const struct mulle_container_keycallback *callback,
                                          struct mulle_allocator *allocator)
 {
+   size_t                     count;
    struct mulle__pointerset   tmp = { 0};
 #if MULLE__CONTAINER_HAVE_MUTATION_COUNT
    uintptr_t                  memo;
 #endif
 
-   // Create temporary set, if both a and b are NULL, we can skip this
-   // as the union is empty
-   if( a || b)
+   // Create temporary set, if both a and b are NULL or empty, we can skip
+   // this as the union is empty. Don't test the rounded size for this:
+   // mulle_pow2round( 0) is 1, which would allocate a too small set.
+   count = (a ? a->_count : 0) + (b ? b->_count : 0);
+   if( count)
    {
-      tmp._size = mulle_pow2round( (a ? a->_count : 0) +
-                                   (b ? b->_count : 0));
-      if( tmp._size)
-      {
-         tmp._storage = _mulle__pointerset_allocate_storage_generic( tmp._size,
-                                                                     callback->notakey,
-                                                                     allocator);
-         if( a)
-            _mulle__pointerset_copy_items_generic( &tmp, a, callback, allocator);
-         if( b)
-            _mulle__pointerset_copy_items_generic( &tmp, b, callback, allocator);
-      }
+      tmp._size = mulle_pow2round( count);
+      if( tmp._size < MULLE__POINTERSET_MIN_SIZE)
+         tmp._size = MULLE__POINTERSET_MIN_SIZE;
+      tmp._storage = _mulle__pointerset_allocate_storage_generic( tmp._size,
+                                                                  callback->notakey,
+                                                                  allocator);
+      if( a)
+         _mulle__pointerset_copy_items_generic( &tmp, a, callback, allocator);
+      if( b)
+         _mulle__pointerset_copy_items_generic( &tmp, b, callback, allocator);
    }
 
    //
