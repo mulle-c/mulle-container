@@ -1539,6 +1539,8 @@ static inline void
                         struct mulle_set *b)
 ```
 
+`mulle_set_union` and `mulle_set_intersect` (and their double-underscore `mulle__set_union` / `mulle__set_intersect` counterparts) tolerate a `NULL` `a` and/or `b` operand, treating it as an empty set: a `NULL` operand contributes nothing to a union and makes an intersection empty. `dst` must be non-`NULL`.
+
 ```c
 MULLE__CONTAINER_GLOBAL
 void   mulle_set_add_set( struct mulle_set *set, struct mulle_set *other);

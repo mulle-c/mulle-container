@@ -36,7 +36,7 @@
 #ifndef mulle_container_h__
 #define mulle_container_h__
 
-#define MULLE__CONTAINER_VERSION  ((10UL << 20) | (1 << 8) | 4)
+#define MULLE__CONTAINER_VERSION  ((10UL << 20) | (1 << 8) | 5)
 
 #include "include.h"
 

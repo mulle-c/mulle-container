@@ -1,3 +1,15 @@
+### 10.1.5
+
+
+* ``mulle_set_union`/`mulle_set_intersect`` (and their ``mulle__`` counterparts) treat a `NULL` `a` or `b` operand as an empty set: it contributes nothing to a union and makes an intersection empty, while `dst` must stay non-`NULL`
+* README build instructions now fetch `mulle-c11` via `FetchContent`
+
+
+
+* ``mulle_set_intersect`` and ``mulle_set_union`` (and the pointerset variants) now accept a NULL left or right operand, treating it as an empty set instead of dereferencing it
+* intersection with a NULL operand yields an empty result, while union with a NULL operand yields the other set
+* added tests covering NULL-operand intersection and union
+
 ### 10.1.4
 
 

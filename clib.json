@@ -1,6 +1,6 @@
 {
    "name" : "mulle-container",
-   "version" : "10.1.4",
+   "version" : "10.1.5",
    "description" : "🛄 Arrays, hashtables and a queue",
    "keywords" : [],
    "license" : "BSD-3-Clause",
