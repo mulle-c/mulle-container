@@ -1,6 +1,7 @@
 ### 10.1.5
 
 
+
 * ``mulle_set_union`/`mulle_set_intersect`` (and their ``mulle__`` counterparts) treat a `NULL` `a` or `b` operand as an empty set: it contributes nothing to a union and makes an intersection empty, while `dst` must stay non-`NULL`
 * README build instructions now fetch `mulle-c11` via `FetchContent`
 
