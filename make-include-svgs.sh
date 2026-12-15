@@ -1,6 +1,5 @@
 #! /bin/sh
 
-MULLE_TREE_H="/home/src/srcM/mulle-tree-h"
 
 if [ ! -x "${MULLE_TREE_H}" ]
 then
