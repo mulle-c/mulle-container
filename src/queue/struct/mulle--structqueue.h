@@ -158,7 +158,8 @@ static inline void
    queue->_sizeof_struct       = (size_t) ((sizeof_struct + alignof_struct - 1) / alignof_struct * alignof_struct);
    queue->_copy_sizeof_struct  = (size_t) sizeof_struct;
    queue->_spare_allowance     = spare_allowance;
-#if MULLE__CONTAINER_HAVE_MUTATION_COUNT
+#ifndef MULLE__CONTAINER_MISER_MODE
+   // see mulle--pointerqueue.h: the counter is always part of the struct
    queue->_n_mutations         = 0;
 #endif
 }

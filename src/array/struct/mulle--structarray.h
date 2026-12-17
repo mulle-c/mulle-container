@@ -131,7 +131,8 @@ static inline void   _mulle__structarray_init( struct mulle__structarray *array,
    if( capacity)
       _mulle__structarray_sizeto( array, capacity, allocator);
 
-#if MULLE__CONTAINER_HAVE_MUTATION_COUNT
+#ifndef MULLE__CONTAINER_MISER_MODE
+   // see mulle--pointerqueue.h: the counter is always part of the struct
    array->_n_mutations = 0;
 #endif
 }
@@ -153,7 +154,8 @@ static inline void
    array->_sentinel           = &((char *) array->_storage)[ count * array->_sizeof_struct];
    array->_initial_storage    = storage;
    array->_copy_sizeof_struct = sizeof_struct;
-#if MULLE__CONTAINER_HAVE_MUTATION_COUNT
+#ifndef MULLE__CONTAINER_MISER_MODE
+   // see mulle--pointerqueue.h: the counter is always part of the struct
    array->_n_mutations        = 0;
 #endif
 

@@ -139,7 +139,13 @@ static inline void
    queue->_write_index = bucket_size >= 4 ? bucket_size : 4;
 
    queue->_spare_allowance = spare_allowance;
-#if MULLE__CONTAINER_HAVE_MUTATION_COUNT
+#ifndef MULLE__CONTAINER_MISER_MODE
+   //
+   // The counter is part of the struct even when this translation unit does
+   // not track it (not MISER_MODE). Initialize it unconditionally: a release
+   // library would otherwise leave the field uninitialised for an
+   // assert-enabled consumer, which then reads uninitialised memory.
+   //
    queue->_n_mutations     = 0;
 #endif
 }

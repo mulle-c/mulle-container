@@ -136,7 +136,8 @@ static inline void
    array->_curr            = array->_storage;
    array->_sentinel        = &array->_curr[ capacity];
 
-#if MULLE__CONTAINER_HAVE_MUTATION_COUNT
+#ifndef MULLE__CONTAINER_MISER_MODE
+   // see mulle--pointerqueue.h: the counter is always part of the struct
    array->_n_mutations     = 0;
 #endif
 }
